@@ -1,5 +1,3 @@
-# Errors
-
 ### You did not setup your config file yet.
 
 Rename .env.example to .env and fill in your database information.
