@@ -18,3 +18,6 @@ Make sure you have Apache with headers, rewrite and curl modules enabled (with a
 * Done! That was ez right?
 
 Make sure you are using docker-compose version 1.26.0 or newer. Visit https://docs.docker.com/compose/install/ for installation instructions.
+
+## Installation with nginx
+coming..
