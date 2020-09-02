@@ -8,7 +8,7 @@ PHP was unable to read your config file. Maybe you made a typo somewhere?
 
 ### Your mod_rewrite is not setup correctly.
 
-Please read instructions on how to install ezXSS correctly on [Installations](https://github.com/ssl/ezXSS/wiki/Installations).
+Please read instructions on how to install ezXSS correctly on [Installation](https://github.com/ssl/ezXSS/wiki/Installation).
 
 ### PHP 7.1 or up is required to use ezXSS
 
