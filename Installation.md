@@ -20,4 +20,9 @@ Make sure you have Apache with headers, rewrite and curl modules enabled (with a
 Make sure you are using docker-compose version 1.26.0 or newer. Visit https://docs.docker.com/compose/install/ for installation instructions.
 
 ## Installation with nginx
-coming..
+* Clone the repository and put the files in the document root
+* Setup your config (e.g. /etc/nginx/sites-enabled/default) like the example: [nginx-rewrite.conf](https://github.com/ssl/ezXSS/blob/master/nginx-rewrite.conf)
+* Rename `.env.example` to `.env`
+* Create an empty database and provide your database information in `.env`
+* Visit /manage/install in your browser and setup a password and email
+* Done! That was ez right?
