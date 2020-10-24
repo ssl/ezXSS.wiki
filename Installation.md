@@ -1,7 +1,7 @@
 ezXSS is ez to install
 
 ## Installation with Apache
-* Clone the repository and put the files in the document root
+* Clone the repository and put the files in the document root (e.g. /var/www/html/)
 * Rename `.env.example` to `.env`
 * Create an empty database and provide your database information in `.env`
 * Visit /manage/install in your browser and setup a password and email
