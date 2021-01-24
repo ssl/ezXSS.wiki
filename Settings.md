@@ -1,4 +1,4 @@
-## Settings
+Setting definitions.
 
 #### On callback if report is duplicate
 If cookies, full DOM, origin, referer, uri, user agent and IP are already known in the database;
