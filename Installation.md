@@ -9,6 +9,10 @@ ezXSS is ez to install
 
 Make sure you have Apache with headers, rewrite and curl modules enabled (with a2enmod, apt-get curl+php-curl) and that .htaccess file is correctly uploaded and allowed in vhost config (AllowOverride All).
 
+## Installation with Docker Hub
+https://hub.docker.com/r/42elyesa/ezxss
+https://github.com/ssl/ezXSS/pull/80
+
 ## Installation with docker-compose
 * Clone the repository and cd into it
 * Rename `.env.example` to `.env` and update it with a secure randomly generated password
