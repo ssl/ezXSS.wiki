@@ -5,21 +5,14 @@ Your personal dashboard contains statistics on your personal payload reports. Us
 On this dashboard, only statistics of the payloads you hold in your account are counted. Payloads can be added to your account by admins via the Users page
 
 ### Account
-Welcome to your account page! Here, you can manage your account settings, including your password and alerts.
-Some simple things you can manage here, change your password, add or delete 2FA and logout of your account.
+Here, you can make changes to your account settings, such as updating your password and managing alerts. Some of the things you can do here include changing your password, enabling or disabling 2FA, and logging out of your account. 
 
-Next to that, its possible to change your alert settings. Here you can add your mail, Telegram, Slack or Discord to receive alerts once a payload you own is triggered. Only alert types that are activated by the admin are useable. 
-
-Also note that, if you are a admin, or you run a single user ezXSS installation, it might be better adding your alert settings within the Admin -> Settings page. These will alert on any payload. 
+Additionally, you can adjust your alert settings to receive notifications via email, Telegram, Slack, or Discord when a payload you own is triggered. Please note that only alert types that have been activated by an administrator can be used. Additionally, if you are an administrator or using a single-user ezXSS installation, you may find it more convenient to set your alert settings in the "Admin -> Settings" page, where you will be alerted for any payload.
 
 ### Payload
-The payloads page lets you customize your payload settings, including extracting additional pages and managing white/blacklisted domains. Use it to edit what information your payloads collect.
+The payloads page allows you to customize your payload settings, such as extracting additional pages and managing white/blacklisted domains. Use it to edit the information that your payloads collect. The select box at the top of the page enables you to switch between all of your different payloads. 
 
-The select box on the top of the pages makes it possible to switch between all your different payloads. Admins can assign you to more payloads within the Admin -> Users page.
-
-You can find different ways of injecting your payload into websites, change what to collect and add custom javascript which is executed every time your payload gets loaded. 
-
-Its also possible to extract additional pages by adding the url. Next to that you can block certain domains you dont want to get, or whitelist the domains you only want to receive alerts from.
+Administrators can assign additional payloads to you in the "Admin -> Users" page. You can also find different ways to inject your payloads into websites, change what information to collect, and add custom javascript that runs every time your payload is loaded. Additionally, you can extract additional pages by adding their URLs and block or whitelist certain domains to control which alerts you receive.
 
 # Admin
 ### Dashboard
@@ -28,15 +21,13 @@ The admin dashboard contains various statistics and tools to help you manage and
 This dashboard contain statistics of _all_ reports within ezXSS.
 
 ### Settings
-The admin settings page allows you to customize and configure various aspects of the ezXSS platform.
+The admin settings page allows you to customize and configure various features of the ezXSS platform. On the global payload settings, you can specify what types of data users are allowed to collect on their payloads and add custom javascript to be included in all payloads.
 
-On the global payloads settings you can allow which types of data a user is allowed to collect on their payloads. Its also possible to add custom javascript which will be added to all payloads.
+In the global alert settings, you can set up notifications to be sent to your email, Telegram, Slack, or Discord account when any payload is triggered. If you only want to be alerted for your own payloads, you should change these settings in your account settings page. You can also manage which alert options are enabled and available to be used on the platform.
 
-Next to that there are options about alerting. In the global alert settings you can add your mail, Telegram, Slack or Discord to receive alerts once _any_ payload is triggered. If you only want alerts on your own payloads, you need to change these settings in your accounts settings page. Under this you can manage which alerting options are enabled and allowed to be used within the platform.
+At the callback alert settings, you can add a link that will be called when a payload is triggered. The report data will be sent to this link in JSON format.
 
-At the callback alert settings you can add a link which will be called once a payload is triggered. All the reports data will get posted to that link as JSON.
-
-The kill switch can completely kill the ezXSS platform. Any page requested to the webserver will result in a 404. To revert this, you can add /?pass=<the password you've setup> to any link and the platform will return. 
+Finally, the kill switch allows you to shut down the entire ezXSS platform. Any page requested from the web server will return a 404 error. To reactivate the platform, you can add "/?pass=<the password you've set up>" to any link and it will return to normal.
 
 ## Users
 The users page lets you create and edit user accounts within ezXSS. Use it to manage user permissions and payloads.
