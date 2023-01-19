@@ -13,3 +13,9 @@ Please read instructions on how to install ezXSS correctly on [Installation](htt
 ## PHP 7.1 or up is required to use ezXSS
 
 Please update your PHP to 7.1 or up.
+
+## ezXSS does not work without SSL
+
+ezXSS is designed to live on a website with an certificate. It is also not possible to execute payloads on websites with https if your ezXSS does not have a certificate.
+
+If you still want to use ezXSS, for example on localhost to test, you can set the `httpmode` to `true` in `app/config/app.php`
