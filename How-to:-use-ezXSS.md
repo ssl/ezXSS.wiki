@@ -29,20 +29,20 @@ At the callback alert settings, you can add a link that will be called when a pa
 
 Finally, the kill switch allows you to shut down the entire ezXSS platform. Any page requested from the web server will return a 404 error. To reactivate the platform, you can add "/?pass=<the password you've set up>" to any link and it will return to normal.
 
-## Users
+### Users
 The users page lets you create and edit user accounts within ezXSS. Use it to manage user permissions and payloads.
 
 Add or edit user data. Within the edit panel you can also add payloads which the user is allowed to use and view.
 
 # Reports
-## All reports
+### All reports
 The reports page allows you to view, search, share, and delete all of your payload's reports. Use it to track important data and to share reports with your stakeholders.
 
 You can also filter on specific payloads you hold using the dropdown on the top of the page.
 
 This does not hold archived reports.
 
-## Archived reports
+### Archived reports
 
 The reports page allows you to view, search, share, and delete all of your payload's reports. Use it to track important data and to share reports with your stakeholders.
 
