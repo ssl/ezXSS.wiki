@@ -20,20 +20,20 @@ If you have any problems with the panel not showing up make sure you have header
 
 Also check that `.htaccess` is also uploaded in your webroot, and `AllowOverride All` is present in your Apache config, most cases somewhere in `/etc/apache2/apache2.conf`.
 
-## Installation with Docker
+## Install with Docker
 * Clone/download the repository and cd into it
 * Rename `.env.example` to `.env` and update it with a secure randomly generated password
 * If you want mail alerts, update SMTP info in `msmtprc`
 * run `docker-compose build && docker-compose up -d`
-* Visit /manage/install in your browser and setup your account
+* Visit **/manage/install** in your browser and setup your account
 * Done! That was ez right?
 
 Make sure you are using docker-compose version 1.26.0 or newer. Visit https://docs.docker.com/compose/install/ for installation instructions.
 
-## Installation with nginx
+## Install with nginx
 * Clone the repository and put the files in the document root
 * Setup your config (e.g. /etc/nginx/sites-enabled/default) like the example: [nginx-rewrite.conf](https://github.com/ssl/ezXSS/blob/master/nginx-rewrite.conf)
 * Rename `.env.example` to `.env`
 * Create an empty database and provide your database information in `.env`
-* Visit /manage/install in your browser and setup your account
+* Visit **/manage/install** in your browser and setup your account
 * Done! That was ez right?
