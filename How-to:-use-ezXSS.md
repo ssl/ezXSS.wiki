@@ -1,3 +1,12 @@
+# What is ezXSS
+ezXSS is a tool that is designed to help users find and exploit cross-site scripting (XSS) vulnerabilities, including blind XSS. One of the key features of ezXSS is its ability to identify and exploit blind XSS vulnerabilities, which can be difficult to find using traditional methods.
+
+One of the ways ezXSS can be used to find blind XSS is by adding a payload, found in the payloads tab, to any website. Once the payload is added, the user can wait until it is triggered, at which point ezXSS will alert the user with a full page report. This report includes information such as the payload that was used, the URL where the payload was triggered, and any other relevant data.
+
+This feature makes it a powerful tool for identifying and exploiting blind XSS vulnerabilities, as it allows users to easily test a large number of websites and payloads without the need for manual testing. Additionally, ezXSS also offers a feature for on-demand payloads, which are triggered by the user, and a feature for persistent payloads, which are triggered by an external event and can remain dormant for weeks or even months.
+
+It is important to note that performing XSS attacks without permission is illegal. The tool is provided for educational and testing purposes only.
+
 # Main
 ### My dashboard
 Your personal dashboard contains statistics on your personal payload reports. Use it to track the progress of your reports and stay informed on your payloads.
