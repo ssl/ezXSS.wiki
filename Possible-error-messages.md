@@ -19,3 +19,9 @@ Please update your PHP to 7.1 or up.
 ezXSS is designed to live on a website with an certificate. It is also not possible to execute payloads on websites with https if your ezXSS does not have a certificate.
 
 If you still want to use ezXSS, for example on localhost to test, you can set the `httpmode` to `true` in `app/config/app.php`
+
+## 500 Error on callback
+
+If you have screenshots enabled, you need to have the right permissions on the img directory to allow creating images. You can fix this by running chown 777 on your /assets/img/ folder. For example on Apache you would:
+
+`chmod 777 /var/www/html/assets/img`
