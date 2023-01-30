@@ -25,3 +25,12 @@ If you still want to use ezXSS, for example on localhost to test, you can set th
 If you have screenshots enabled, you need to have the right permissions on the img directory to allow creating images. You can fix this by running chown 777 on your /assets/img/ folder. For example on Apache you would:
 
 `chmod 777 /var/www/html/assets/img`
+
+## Notifications not working
+
+When email notifications are not working, make sure your mail service is setup correctly on your server. ezXSS uses the default php mail to send mails.
+
+When Telegram / Slack / Discord notifications aren't working, there might be something wrong with curl. ezXSS uses curl to send the notification details to the webhooks. Make sure curl is enabled on your server. 
+
+This might fix it on most setups:
+`apt-get install curl php-curl`
