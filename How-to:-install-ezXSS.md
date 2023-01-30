@@ -30,6 +30,8 @@ Also check that `.htaccess` is also uploaded in your webroot, and `AllowOverride
 
 Make sure you are using docker-compose version 1.26.0 or newer. Visit https://docs.docker.com/compose/install/ for installation instructions.
 
+Also on [Docker Hub](https://hub.docker.com/r/42elyesa/ezxss)
+
 ## Install with nginx
 * Clone the repository and put the files in the document root
 * Setup your config (e.g. /etc/nginx/sites-enabled/default) like the example: [nginx-rewrite.conf](https://github.com/ssl/ezXSS/blob/master/nginx-rewrite.conf)
