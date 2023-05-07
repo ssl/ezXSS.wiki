@@ -21,6 +21,8 @@ Additionally, you can adjust your alert settings to receive notifications via em
 ### Payload
 The payloads page allows you to customize your payload settings, such as extracting additional pages and managing white/blacklisted domains. Use it to edit the information that your payloads collect. The select box at the top of the page enables you to switch between all of your different payloads. 
 
+On this page you can also enable persistent mode for a specific payload. When it is enabled by the admin in the settings page, enabling this makes it a persistent payload type.
+
 Administrators can assign additional payloads to you in the "Admin -> Users" page. You can also find different ways to inject your payloads into websites, change what information to collect, and add custom javascript that runs every time your payload is loaded. Additionally, you can extract additional pages by adding their URLs and block or whitelist certain domains to control which alerts you receive.
 
 # Admin
@@ -30,7 +32,7 @@ The admin dashboard contains various statistics and tools to help you manage and
 This dashboard contain statistics of _all_ reports within ezXSS.
 
 ### Settings
-The admin settings page allows you to customize and configure various features of the ezXSS platform. On the global payload settings, you can specify what types of data users are allowed to collect on their payloads and add custom javascript to be included in all payloads.
+The admin settings page allows you to customize and configure various features of the ezXSS platform. On the global payload settings, you can specify what types of data users are allowed to collect on their payloads and add custom javascript to be included in all payloads. Here you can also enable logging on the ezXSS platform.
 
 In the global alert settings, you can set up notifications to be sent to your email, Telegram, Slack, or Discord account when any payload is triggered. If you only want to be alerted for your own payloads, you should change these settings in your account settings page. You can also manage which alert options are enabled and available to be used on the platform.
 
@@ -42,6 +44,10 @@ Finally, the kill switch allows you to shut down the entire ezXSS platform. Any 
 The users page lets you create and edit user accounts within ezXSS. Use it to manage user permissions and payloads.
 
 Add or edit user data. Within the edit panel you can also add payloads which the user is allowed to use and view.
+
+### Logs
+When enabled, the log data page allows to view all the saved logs data, including descriptions, user information, and IP addresses associated with each activity.
+
 
 # Reports
 ### All reports
@@ -58,3 +64,7 @@ The reports page allows you to view, search, share, and delete all of your paylo
 You can also filter on specific payloads you hold using the dropdown on the top of the page.
 
 This only holds archived reports.
+
+# Persistent
+### All sessions
+The sessions page allows you to view, search and delete all of your payload's persistent sessions. Use it to track online and offline sessions.
