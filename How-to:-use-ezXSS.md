@@ -67,4 +67,7 @@ This only holds archived reports.
 
 # Persistent
 ### All sessions
-The sessions page allows you to view, search and delete all of your payload's persistent sessions. Use it to track online and offline sessions.
+The sessions page allows you to view, search and delete all of your payload's persistent sessions. Use it to track online and offline sessions. Select multiple sessions to execute javascript on multiple targets.
+
+### Session
+The session page allows you to manage, proxy, and delete your session. Also holds all the information like URL, cookies, HTML DOM and more. From here, it is also possible to view all requests made by a session
