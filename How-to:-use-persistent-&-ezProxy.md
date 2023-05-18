@@ -4,6 +4,8 @@ ezXSS, a powerful security testing tool, now includes a new feature: persistent 
 ## Persistent mode
 Once this feature is enabled in the payload, all GET and POST requests made by the user will be executed in the background using JavaScript. The tool will display the new pages and send all data back to ezXSS. Furthermore, it's also possible to execute JavaScript live on the user, and view its console. This feature works out of the box and allows for an uninterrupted and persistent session.
 
+_The persistent mode code is still in beta, and might break or not work on websites which use a lot of javascript._
+
 ## ezProxy
 The ezProxy is another great addition to the suite of ezXSS functionalities. When a session is online, you can open a reverse proxy on the user. This feature allows you to use the user's browser/session/IP to send requests to the infected domain.
 
