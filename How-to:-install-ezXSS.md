@@ -20,48 +20,56 @@ If you have any problems with the panel not showing up make sure you have header
 
 Also check that `.htaccess` is also uploaded in your webroot, and `AllowOverride All` is present in your Apache config, most cases somewhere in `/etc/apache2/apache2.conf`.
 
-## Install with Docker
-Docker can automatically install ezXSS, including a LetsEncrypt certificate. Visit [Docker Docs](https://docs.docker.com/engine/install/) on how to install Docker.
+## Installing ezXSS with Docker
+Utilize Docker for an easy installation of ezXSS, inclusive of an automatically configured LetsEncrypt certificate. For Docker installation instructions, refer to the Docker Documentation: https://docs.docker.com/engine/install/.
 
-### 1. Clone/download the repository
+### 1. Clone the Repository
+Begin by cloning the ezXSS repository and navigating into the directory:
+
 ```bash
 git clone https://github.com/ssl/ezXSS
 cd ezXSS
 ```
 
-### 2. Setting up the config file
-- Rename `.env.example` to `.env`
+### 2. Configure the environment
+The configuration file can be edited to your liking and needs some small edits to work for you.
+
+- Copy the example environment file to create your own .env configuration file:
 ```bash
 cp .env.example .env
 ```
-- Open the `.env` file in an editor like vim or nano. With Docker, the only settings you need to change are:
+- Edit the `.env` file using your preferred text editor (e.g., vim, nano). With Docker, modify the following essential settings:
 ```
-dbPassword=changeme # Randomly generate a password
-autoInstallCertificate=true # This on true will make the installation automatically generate and install a certificate
-domain=example.ezxss.com # The domain that will serve the ezXSS and for which the certificate will be installed
+dbPassword=changeme # Assign a securely generated password
+autoInstallCertificate=true # Enables automatic certificate generation and installation
+domain=example.ezxss.com # Designate the serving domain for ezXSS and corresponding certificate
 ```
-- If you do **not** want to automatically install a certificate, and want to use ezXSS local without SSL, set this setting to true:
+- To operate ezXSS locally without SSL, adjust the following option:
 ```
-httpmode=true # On true will allow ezXSS to work without SSL
+httpmode=true # Activates ezXSS in non-SSL mode
 ```
-- If you want mail alerts, update SMTP info in the `msmtprc` file. If not, change the useMailAlerts setting to false:
+- For email notifications, configure SMTP details in the `msmtprc` file. To disable mail alerts:
 ```
-useMailAlerts=false # On false will not setup msmtprc
+useMailAlerts=false # Disables email alert setup
 ```
 
-### 3. Start the container
+### 3. Launch the Docker Container
+Initiate the ezXSS container with Docker Compose:
 ```bash
 docker compose up -d
 ```
 
-When Docker is done, ezXSS should be up within a minute. If you encounter any problems, check the container logs
+After Docker is done, ezXSS will be accessible within a minute. For troubleshooting, inspect the container logs:
 ```bash
 docker ps
-docker logs <container id ezxss>
+docker logs <container id of ezxss>
 ```
 
-### 4. Finish installation
-- Visit **/manage/install** in the browser and finish installation by providing a username and password for the admin account.
+### 4. Complete the Installation
+Finalize the setup by:
+- Navigating to **/manage/install** in your web browser.
+- Completing the installation with the creation of an admin account, specifying a username and password.
+
 
 ## Install with nginx
 * Clone the repository and put the files in the document root
