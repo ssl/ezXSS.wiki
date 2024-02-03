@@ -21,16 +21,47 @@ If you have any problems with the panel not showing up make sure you have header
 Also check that `.htaccess` is also uploaded in your webroot, and `AllowOverride All` is present in your Apache config, most cases somewhere in `/etc/apache2/apache2.conf`.
 
 ## Install with Docker
-* Clone/download the repository and cd into it
-* Rename `.env.example` to `.env` and update it with a secure randomly generated password
-* If you want mail alerts, update SMTP info in `msmtprc`
-* run `docker-compose build && docker-compose up -d`
-* Visit **/manage/install** in your browser and setup your account
-* Done! That was ez right?
+Docker can automatically install ezXSS, including a LetsEncrypt certificate. Visit [Docker Docs](https://docs.docker.com/engine/install/) on how to install Docker.
 
-Make sure you are using docker-compose version 1.26.0 or newer. Visit https://docs.docker.com/compose/install/ for installation instructions.
+### 1. Clone/download the repository
+```bash
+git clone https://github.com/ssl/ezXSS
+cd ezXSS
+```
 
-Also on [Docker Hub](https://hub.docker.com/r/42elyesa/ezxss) (might not be latest version)
+### 2. Setting up the config file
+- Rename `.env.example` to `.env`
+```bash
+cp .env.example .env
+```
+- Open the `.env` file in an editor like vim or nano. With Docker, the only settings you need to change are:
+```
+dbPassword=changeme # Randomly generate a password
+autoInstallCertificate=true # This on true will make the installation automatically generate and install a certificate
+domain=example.ezxss.com # The domain that will serve the ezXSS and for which the certificate will be installed
+```
+- If you do not want to automatically install a certificate, and want to use ezXSS local without SSL, set this setting to true:
+```
+httpmode=true # On true will allow ezXSS to work without SSL
+```
+- If you want mail alerts, update SMTP info in the `msmtprc` file. If not, change the useMailAlerts setting to false:
+```
+useMailAlerts=false # On false will not setup msmtprc
+```
+
+### 3. Start Docker
+```bash
+docker compose up -d
+```
+
+When Docker is done, ezXSS should be up within a minute. If you encounter any problems, check the container logs
+```bash
+docker ps
+docker logs <container id ezxss>
+```
+
+### 4. Finish installation
+- Visit **/manage/install** in the browser and finish installation by providing a username and password for the admin account.
 
 ## Install with nginx
 * Clone the repository and put the files in the document root
