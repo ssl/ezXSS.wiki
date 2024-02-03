@@ -18,19 +18,25 @@ Please update your PHP to 7.1 or up.
 
 ezXSS is designed to live on a website with an certificate. It is also not possible to execute payloads on websites with https if your ezXSS does not have a certificate.
 
-If you still want to use ezXSS, for example on localhost to test, you can set the `httpmode` to `true` in `app/config/app.php`
+If you still want to use ezXSS, for example on localhost to test, you can set the `httpmode` to `true` inside your config file `.env`
 
 ## 500 Error on callback or 'Unable to save screenshot to server, check permissions'
 
-If you have screenshots enabled, you need to have the right permissions on the img directory to allow creating images. You can fix this by running chown 777 on your /assets/img/ folder. For example on Apache you would:
+If you have screenshots enabled, you need to have the right permissions on the `img` directory to allow creating images. You can fix this by running chown 777 on your /assets/img/ folder. For example on Apache you would:
 
-`chmod 777 /var/www/html/assets/img`
+```bash
+chmod 777 /var/www/html/assets/img
+```
+
+You can also change your screenshot settings to store in the database instead of on the server. Change these settings on the **/manage/settings** page.
 
 ## Notifications not working
 
 When email notifications are not working, make sure your mail service is setup correctly on your server. ezXSS uses the default php mail to send mails.
 
-When Telegram / Slack / Discord notifications aren't working, there might be something wrong with curl. ezXSS uses curl to send the notification details to the webhooks. Make sure curl is enabled on your server. 
+When Telegram / Slack / Discord notifications aren't working, there might be something wrong with curl. ezXSS uses curl to send the notification details to the webhooks. Make sure curl is installed on your server. 
 
-This might fix it on most setups:
-`apt-get install curl php-curl`
+To install curl with apt:
+```bash
+apt-get install curl php-curl
+```
