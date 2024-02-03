@@ -1,13 +1,18 @@
-ezXSS is ez to install. You have multiple options to install ezXSS, either on a already running webserver with Apache / NGINX, or with Docker.
+ezXSS offers a straightforward installation process with several deployment options, accommodating both traditional web servers running Apache/NGINX and containerized environments using Docker.
 
-Before installing, make sure you have a few things:
-* Server or hosting with PHP 7.1 or up
-* Domain name (consider a short one)
-* SSL Certificate to test on https websites (consider Cloudflare or Let's Encrypt for a free SSL)
+### Prerequisites for Installation
+Ensure you have the following prerequisites met before proceeding with the installation of ezXSS:
 
-It's best to already have your domain pointed to the web root where you gonna install ezXSS, and a certificate is already present. 
+* A domain name - shorter names are generally preferable;
+* A server with either Docker or hosting environment running PHP version 7.1 or higher;
+* An SSL Certificate for secure, encrypted connections on HTTPS websites. Free SSL certificates can be obtained from services like Cloudflare or Let's Encrypt. Notably, Docker installations can automate this process.
 
-## Install with Apache
+### Recommendations
+For a seamless installation experience:
+- It is advisable to have your domain already pointing to the intended web root directory where ezXSS will be installed.
+- Ensure that an SSL certificate is pre-installed or arrange for its installation concurrently with ezXSS.
+
+## Installing ezXSS with Apache
 * Clone/download the repository and put the files in the document root (e.g. /var/www/html/)
 * Rename `.env.example` to `.env`
 * Create an empty database and provide your database information in `.env`
@@ -71,7 +76,7 @@ Finalize the setup by:
 - Completing the installation with the creation of an admin account, specifying a username and password.
 
 
-## Install with nginx
+## Installing ezXSS with nginx
 * Clone the repository and put the files in the document root
 * Setup your config (e.g. /etc/nginx/sites-enabled/default) like the example: [nginx-rewrite.conf](https://github.com/ssl/ezXSS/blob/master/nginx-rewrite.conf)
 * Rename `.env.example` to `.env`
