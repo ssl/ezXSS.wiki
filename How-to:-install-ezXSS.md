@@ -49,7 +49,7 @@ httpmode=true # On true will allow ezXSS to work without SSL
 useMailAlerts=false # On false will not setup msmtprc
 ```
 
-### 3. Start Docker
+### 3. Start the container
 ```bash
 docker compose up -d
 ```
