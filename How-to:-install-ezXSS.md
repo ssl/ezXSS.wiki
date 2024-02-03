@@ -40,7 +40,7 @@ dbPassword=changeme # Randomly generate a password
 autoInstallCertificate=true # This on true will make the installation automatically generate and install a certificate
 domain=example.ezxss.com # The domain that will serve the ezXSS and for which the certificate will be installed
 ```
-- If you do not want to automatically install a certificate, and want to use ezXSS local without SSL, set this setting to true:
+- If you do **not** want to automatically install a certificate, and want to use ezXSS local without SSL, set this setting to true:
 ```
 httpmode=true # On true will allow ezXSS to work without SSL
 ```
