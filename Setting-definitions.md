@@ -5,14 +5,23 @@ If cookies, full DOM, origin, referer, uri, user agent and IP are already known 
 - Only send alert
 - Don't save report or send alert
 
-### Blocked domains
+### Store ezXSS users logs
+When enabled, all actions done by users such as editing settings or payloads will be logged and stored to be viewed on the Logs page. Also some certain errors will be logged, which as errors in writing screenshots to the server.
+
+### Store payload screenshot as
+When screenshots are enabled, you can either store it on the server or in the database. Storing on the server takes less space, but needs the correct permissions to write to the img folder.
+
+### Store large and session data
+Certain columns such as the DOM, screenshot, local and session storage can be hundreds of MBs on big sites. When these sites trigger the payload many times, the database can be overloaded with gigabytes of data. You can choose to store this data as plaintext, or compress and encode it, which can reduce up to 80% of data.
+
+### Blocklist
 A list of blocked domains. If a callback fires of this domain it will not be saved or alerted. Seperate domains by a comma.
 
-### Whitelist only domains
+### Allowlist
 Only save and alert a report if the domain is in the whitelist. All others are dropped. Seperate domains by a comma.
 
 ### DOM Length in email or Telegram alert
-The length of the DOM (source code) within an alert. An alert might be unreadable or blocked by your email client if the DOM is too long. Recommended size is 500. Put this on 0 to get full DOM.
+The length of the DOM (source code) within an alert. An alert might be unreadable or blocked by your email client if the DOM is too long. Recommended size is 500. Put this on 0 to get full DOM. (This setting can now only be changed in the database, default is 500)
 
 ### Email alerts to
 The email the report alert is send to
