@@ -41,7 +41,7 @@ The configuration file can be edited to your liking and needs some small edits t
 ```bash
 cp .env.example .env
 ```
-- Edit the `.env` file using your preferred text editor (e.g., vim, nano). With Apache, you need to set the database settings.
+- Edit the `.env` file using your preferred text editor (e.g., vim, nano). With Apache, you need to set the database settings. [More info](https://github.com/ssl/ezXSS/wiki/Setting-definitions#definitions-of-config-env-settings)
 ```
 dbHost="localhost"
 dbUser=username
@@ -97,7 +97,7 @@ The configuration file can be edited to your liking and needs some small edits t
 ```bash
 cp .env.example .env
 ```
-- Edit the `.env` file using your preferred text editor (e.g., vim, nano). With Docker, modify the following essential settings:
+- Edit the `.env` file using your preferred text editor (e.g., vim, nano). With Docker, you need to set some essential settings. [More info](https://github.com/ssl/ezXSS/wiki/Setting-definitions#definitions-of-config-env-settings)
 ```
 dbPassword=changeme # Assign a securely generated password
 autoInstallCertificate=true # Enables automatic certificate generation and installation
@@ -149,7 +149,7 @@ The configuration file can be edited to your liking and needs some small edits t
 ```bash
 cp .env.example .env
 ```
-- Edit the `.env` file using your preferred text editor (e.g., vim, nano). With nginx, you need to set the database settings.
+- Edit the `.env` file using your preferred text editor (e.g., vim, nano). With nginx, you need to set the database settings. [More info](https://github.com/ssl/ezXSS/wiki/Setting-definitions#definitions-of-config-env-settings)
 ```
 dbHost="localhost"
 dbUser=username
