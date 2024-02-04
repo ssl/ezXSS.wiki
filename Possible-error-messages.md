@@ -41,6 +41,11 @@ To install curl with apt:
 apt-get install curl php-curl
 ```
 
+## Update has finished with errors. ezXSS was unable to add indexes to your database.
+This error can happen in MySQL. Changing to MariaDB might fix this as well. 
+ezXSS will still work but not all indexes got added to the database. Indexes make sure all database queries run fast.
+You can try to fix this by hand by running the [indexes queries](https://github.com/ssl/ezXSS/blob/master/app/sql/4.2-indexes.sql) by hand. This will tell you which column might be too big.
+
 ## No report received on http:// site
 When your payload works fine on https:// sites, but not on http:// sites, this might have todo with your payload automatically redirecting http:// to https://. This can result in an 301 redirect header which is not always followed, and the payload is therefore not loaded.
 
