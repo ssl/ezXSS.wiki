@@ -16,7 +16,7 @@ For a seamless installation experience:
 
 ***
 
-Don't have a server yet? You need one to host ezXSS! Signup with DigitalOcean with the button below to get your first $200 credit for free to try out!
+**Don't have a server yet? You need one to host ezXSS!** Signup with DigitalOcean with the button below to get your first $200 credit for free to try out!
 
 [![DigitalOcean Referral Badge](https://web-platforms.sfo2.cdn.digitaloceanspaces.com/WWW/Badge%202.svg)](https://www.digitalocean.com/?refcode=4a7ac0569be4&utm_campaign=Referral_Invite&utm_medium=Referral_Program&utm_source=badge)
 
