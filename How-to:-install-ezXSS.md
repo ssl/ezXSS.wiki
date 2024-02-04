@@ -131,6 +131,9 @@ Finalize the setup by:
 
 
 ## Installing ezXSS with nginx
+Before installing ezXSS on your server with nginx, make sure you have an empty database and a domain name ready and pointed to your server.
+
+### 1. Clone the Repository
 Begin by cloning the ezXSS repository into the document root. For example, `/var/www/html` or `/var/www/example.com/public_html`.
 
 ```bash
