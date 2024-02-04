@@ -40,3 +40,8 @@ To install curl with apt:
 ```bash
 apt-get install curl php-curl
 ```
+
+## No report received on http:// site
+When your payload works fine on https:// sites, but not on http:// sites, this might have todo with your payload automatically redirecting http:// to https://. This can result in an 301 redirect header which is not always followed, and the payload is therefore not loaded.
+
+If you want ezXSS to work on all sites, make sure you do not redirect http:// requests to https:// by default. Your payload should load without a redirect on http://example.com
