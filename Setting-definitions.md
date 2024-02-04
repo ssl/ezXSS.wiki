@@ -1,3 +1,5 @@
+## Definitions of ezXSS settings
+
 ### On callback if report is duplicate
 If cookies, full DOM, origin, referer, uri, user agent and IP are already known in the database either;
 - Both save report and send alert
@@ -40,3 +42,46 @@ A webhook URL of either Discord or Slack can be added to receive alerts.
 
 ### Custom javascript
 Add custom javascript next to ezXSS which will run once the payload is triggered.
+
+## Definitions of config .env settings
+
+### Database settings for ezXSS
+These settings are for the database connection ezXSS will make. When using Docker, only password needs to be changed to a random value. If not, fill in all information as needed. 
+```
+dbHost="ezxssdb" # On same-server, this is mostly localhost/127.0.0.1
+dbUser=ezxss # The database username
+dbPassword=changeme # The database password
+dbName=database # The database name
+dbPort=3306 # If not changed, port is 3306
+```
+
+### ezXSS app settings
+App settings of ezXSS
+```
+debug=false # Setting this to true will display PHP errors on the pages. Do not enable this unless you are debugging something
+httpmode=false # Setting this to true will allow ezXSS to work without SSL. Only do this when you do not have a certificate installed (yet)
+signupEnabled=false # Defines whenever sign up is enabled, do not enable this unless you are serving a public ezXSS installation - this allows anyone to register!
+```
+
+### Docker settings
+These settings are only if you are using ezXSS with Docker
+```
+dockerHttpPort=80 # The HTTP port
+dockerHttpsPort=443 # The HTTPS port
+useMailAlerts=true # When true, msmtprc will be installed on the image
+autoInstallCertificate=true # When true, ezXSS will try to automatically install a certificate using certbot
+domain=example.ezxss.com # The domain used to install a certificate for, only used if autoInstallCertificate=true
+```
+
+### ezProxy settings
+These settings are only for ezProxy, when using persistent sessions with reverse proxy
+```
+prHost=0.0.0.0 # The host where ezProxy will listen to, 0.0.0.0 means all
+prWebPort=30055 # The websocket port where persistent session users will connect to
+prProxyPort=13000 # The proxy port where you connect to to reverse proxy a session
+prCertFile=/home/ezxss/domains/example.com/ssl.cert # The cert file of the domain the persistent session user is connected to
+prKeyFile=/home/ezxss/domains/example.com/ssl.key # The key file of the domain the persistent session user is connected to
+prUseLogin=false # Defines if the reverse proxy can only be connected to with a login
+prUser=ezxss # The login username if prUseLogin=true
+prPassword=ezxss # The login password if prUseLogin=true
+```
