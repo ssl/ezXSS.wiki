@@ -11,7 +11,8 @@ Ensure you have the following prerequisites met before proceeding with the insta
 ### Recommendations
 For a seamless installation experience:
 - It is advisable to have your domain already pointing to the intended web root directory where ezXSS will be installed.
-- Ensure that an SSL certificate is pre-installed or arrange for its installation concurrently with ezXSS.
+- Ensure that an SSL certificate is pre-installed or use Docker to auto-install this.
+- Have an empty database ready when using Apache or NGINX (preferable MariaDB)
 
 
 ***
