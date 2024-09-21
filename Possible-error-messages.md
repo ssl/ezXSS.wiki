@@ -52,4 +52,4 @@ When your payload works fine on https:// sites, but not on http:// sites, this m
 If you want ezXSS to work on all sites, make sure you do not redirect http:// requests to https:// by default. Your payload should load without a redirect on http://example.com
 
 ## could not find driver
-You are missing the mysql/pdo driver that ezXSS uses to connect to your database. Install the proper php mysql driver. (for example `sudo apt-get install php8.0-mysql`
+You are missing the mysql/pdo driver that ezXSS uses to connect to your database. Install the proper php mysql driver. (for example `sudo apt-get install php8.0-mysql`)
