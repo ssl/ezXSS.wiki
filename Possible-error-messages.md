@@ -50,3 +50,6 @@ You can try to fix this by hand by running the [indexes queries](https://github.
 When your payload works fine on https:// sites, but not on http:// sites, this might have todo with your payload automatically redirecting http:// to https://. This can result in an 301 redirect header which is not always followed, and the payload is therefore not loaded.
 
 If you want ezXSS to work on all sites, make sure you do not redirect http:// requests to https:// by default. Your payload should load without a redirect on http://example.com
+
+## could not find driver
+You are missing the mysql/pdo driver that ezXSS uses to connect to your database. Install the proper php mysql driver. (for example `sudo apt-get install php8.0-mysql`
