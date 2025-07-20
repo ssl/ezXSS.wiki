@@ -29,7 +29,9 @@ You can host the ezProxy on the same server that hosts the ezXSS installation or
 
 ### Using ezProxy
 
-1. **Session Configuration:** On the session page of the user you want to proxy, insert the websockets domain and port (e.g., 'ezxss.com:30055'). When you select `Pass origin requests through proxy`, the proxy will also proxy requests to the user when made to the infected domain. When not selected, these requests will be over your own IP. ezProxy will always start a proxy on a .ezxss domain. Now click on start, and ezXSS will show you which domains you can connect to with the proxy (based on if you clicked the checkbox)
+1. **Session Configuration:** On the session page of the user you want to proxy, insert the websockets domain and port (e.g., 'ezxss.com:30055'). When you select `Pass origin requests`, the proxy will also proxy requests to the user when made to the infected domain. When not selected, these requests will be over your own IP. ezProxy will always start a proxy on a .ezxss domain. Selecting 'Auto reconnect' will automatically open a new websocket connection to your proxy if the user re-enters the injected page.
+
+Now click on start, and ezXSS will show you which domains you can connect to with the proxy (based on if you clicked the checkbox)
 
 2. **Proxy Setup:** Click 'start' and ezXSS will show you the domains you can connect to with the proxy. It will look like:
 
