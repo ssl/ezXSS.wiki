@@ -42,6 +42,12 @@ A webhook URL of either Discord or Slack can be added to receive alerts.
 
 ### Custom javascript
 Add custom javascript next to ezXSS which will run once the payload is triggered.
+Pre-callback javascript will run BEFORE the callback is done to the server. So in here you can edit or add data.
+Post-callback javascript will run AFTER the callback. Use this to further interact with the injected page once the data is secured.
+
+### Automatic spider
+Enabling the automatic spider will grab every a-href link of the current injected page. It will grabs all those page's content with the injected user's browser and send it to the callback.
+Even recursive automatic spider can be enabled. This will keep grabbing a-href links out of every already grabbed links. This will keep going until no more unique links are found.
 
 ## Definitions of config .env settings
 
@@ -61,6 +67,7 @@ App settings of ezXSS
 debug=false # Setting this to true will display PHP errors on the pages. Do not enable this unless you are debugging something
 httpmode=false # Setting this to true will allow ezXSS to work without SSL. Only do this when you do not have a certificate installed (yet)
 signupEnabled=false # Defines whenever sign up is enabled, do not enable this unless you are serving a public ezXSS installation - this allows anyone to register!
+reportsLimit=100000 # Defines the LIMIT used in the SQL query to get reports. Decrease to give less stress to database or increase to find more reports.
 ```
 
 ### Docker settings
