@@ -15,3 +15,8 @@ When all files are successfully transferred, visit your ezXSS website. Your ezXS
 - When updating to ezXSS 4.2, some big database changes have been made. The update page will warn you about tables sizes. Make sure you have enough free disk space available for your database before updating if you have a lot of reports.
 - Click the **Update** button
 - Done!
+
+## Database and code mismatch
+If you installed ezXSS from master in between releases, it might be possible your database is already flagged as the latest version, but your code is not. If you would then update your code to the latest release and there has been new SQL tables or columns added you might have missed those and get bugs.
+When dealing with this issue, please check the `app/sql/` folder and manually execute the SQL queries that you have missed.
+Future code will no longer be pushed to master before release if new update queries are added, to prevent this issue in the future.
