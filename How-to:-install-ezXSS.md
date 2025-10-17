@@ -14,15 +14,6 @@ For a seamless installation experience:
 - Ensure that an SSL certificate is pre-installed or use Docker to auto-install this.
 - Have an empty database ready when using Apache or NGINX (preferable MariaDB)
 
-
-***
-
-**Don't have a server yet? You need one to host ezXSS!** Signup with DigitalOcean with the button below to get your first $200 credit for free to try out!
-
-[![DigitalOcean Referral Badge](https://web-platforms.sfo2.cdn.digitaloceanspaces.com/WWW/Badge%202.svg)](https://www.digitalocean.com/?refcode=4a7ac0569be4&utm_campaign=Referral_Invite&utm_medium=Referral_Program&utm_source=badge)
-
-Or click this link: https://m.do.co/c/4a7ac0569be4
-
 ## Installing ezXSS with Apache
 Before installing ezXSS on your server with Apache, make sure you have an empty database and a domain name ready and pointed to your server.
 
