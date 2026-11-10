@@ -48,7 +48,6 @@ A locked-down example:
 ```ini
 DOMAIN=xss.example.com
 PANEL_DOMAINS=panel.example.com
-CORS_ORIGINS=https://tools.example.com
 IP_LOCK=true
 ALLOWED_IPS=203.0.113.4,198.51.100.0
 ```
