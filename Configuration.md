@@ -33,7 +33,6 @@ ALLOWED_IPS=           # comma-separated IPs, matched exactly or by prefix
 
 # Authentication
 SESSION_TTL=604800     # panel token lifetime in seconds (default 7 days)
-CORS_ORIGINS=          # extra admin-panel origins (full origin incl. scheme)
 PANEL_DOMAINS=         # extra hosts (no scheme) allowed to serve /manage
 ```
 
