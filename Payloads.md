@@ -86,6 +86,7 @@ The **Collect** card chooses which fields the payload grabs, each mapping to a f
 - **DOM** - the rendered page HTML
 - **localStorage** / **sessionStorage**
 - **Screenshot** - a client-side screenshot of the page
+- **CSP data** - the page's Content-Security-Policy headers and meta tags
 
 Toggles auto-save as a set. Anything an admin has disabled globally in [Configuration](Configuration) stays off no matter what the payload sets.
 

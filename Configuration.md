@@ -34,6 +34,14 @@ ALLOWED_IPS=           # comma-separated IPs, matched exactly or by prefix
 # Authentication
 SESSION_TTL=604800     # panel token lifetime in seconds (default 7 days)
 PANEL_DOMAINS=         # extra hosts (no scheme) allowed to serve /manage
+
+# Reverse proxy
+TRUST_PROXY=false      # trust CF-Connecting-IP / X-Forwarded-For for client IP
+
+# Docker / port mapping
+HTTP_PORT=80           # host port for HTTP (Docker only)
+HTTPS_PORT=443         # host port for HTTPS (Docker only)
+INSTALL_CERTIFICATE=false  # attempt Let's Encrypt cert on boot (Docker only)
 ```
 
 ### Panel domain allow-list
@@ -43,16 +51,21 @@ The `/manage` panel is served only on `DOMAIN` plus the comma-separated `PANEL_D
 - `localhost`, `127.0.0.1`, and `::1` always work, so local development is never locked out.
 - If no real host is configured, the gate is off and the panel serves anywhere. Set a real `DOMAIN` to turn it on.
 
+### Reverse proxy (`TRUST_PROXY`)
+
+When ezXSS runs behind a reverse proxy (Cloudflare, nginx, a load balancer), the client IP arrives in a forwarded header instead of the direct connection. Set `TRUST_PROXY=true` to read the real IP from `CF-Connecting-IP` (Cloudflare) or `X-Forwarded-For`. Only enable this when actually behind a proxy you control - otherwise a client can spoof their IP.
+
 A locked-down example:
 
 ```ini
 DOMAIN=xss.example.com
 PANEL_DOMAINS=panel.example.com
+TRUST_PROXY=true
 IP_LOCK=true
 ALLOWED_IPS=203.0.113.4,198.51.100.0
 ```
 
-The admin API answers cross-origin only from these origins. Server-side callers like curl send no `Origin` and are unaffected; the public surface (payloads, `/callback`, report shares, beacons) uses open CORS. See [API](API).
+The admin API answers cross-origin only from allowed panel domains. Server-side callers like curl send no `Origin` and are unaffected; the public surface (payloads, `/callback`, report shares, beacons) uses open CORS. See [API](API).
 
 ---
 
@@ -116,7 +129,7 @@ The instance-wide gates for what payloads may do. Every payload is bounded by th
 
 ![](images/settings-payload.png)
 
-- **Allowed data** - the collectable data types (URL, IP, referer, user-agent, cookies, localStorage, sessionStorage, DOM, origin, screenshot). Turn one off and no payload can capture it.
+- **Allowed data** - the collectable data types (URL, IP, referer, user-agent, cookies, localStorage, sessionStorage, DOM, origin, screenshot, CSP data). Turn one off and no payload can capture it.
 - **Allowed behaviour** - advanced behaviours payloads may use: **Persistent mode** (see [Sessions and persistent mode](Sessions-and-persistent-mode)), **Page spider**, **CSP-bypass beacons**, **Custom JavaScript**, **Extract extra pages**, **Allow / deny filters**, and **Extensions**. Each is a master switch.
 - **Injected JavaScript** - instance-wide custom JS run before and after the report is sent.
 - **Injected extensions** - which enabled [extensions](Extensions) merge into every payload.

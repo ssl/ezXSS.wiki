@@ -1,10 +1,10 @@
 # The JSON API
 
-Everything the panel does goes through the HTTP API under `/api`, so anything you can click you can also script. The panel keeps an always-current reference under **Account -> API docs**; this page mirrors it.
+Everything the panel does goes through the HTTP API under `/api`, so anything you can click you can also script. The panel has an always-current built-in reference under **API docs** in the navigation; this page mirrors it.
 
 > Tokens give programmatic access to collected data - treat them like any other credential, and only test applications you are authorized to test.
 
-![](images/api.png)
+![The built-in API docs screen](images/api-docs.png)
 
 ## Base URL and routing
 
@@ -63,11 +63,13 @@ Every `/api` response, success or failure, has the same shape:
 | `POST /api/auth/enable2fa` | Two-step TOTP enable. Step 1 (no body) returns `{ secret, otpauth_uri }`; step 2 `{ secret, code }` confirms. |
 | `POST /api/auth/disable2fa` | Disable 2FA. Needs a valid TOTP code or the account password. |
 
-### Account and API keys
+### Account, notepad, and API keys
 
 | Method and path | What it does |
 | --- | --- |
 | `GET /api/me` | The current user, token type, and effective capability map. |
+| `GET /api/account/notepad` | Read your personal notepad (max 50 000 characters). |
+| `POST /api/account/notepad` | Save your personal notepad `{ notepad }`. |
 | `GET /api/apikeys` | List your API keys (never the raw key or hash). |
 | `POST /api/apikeys` | Create a named key (`{ name, ttl? }`). Returns the raw token once. `ttl` in seconds, `0`/absent = no expiry. |
 | `DELETE /api/apikeys/delete/{id}` | Revoke one of your own keys. |
@@ -200,7 +202,6 @@ The dashboard needs `report.view` and scopes to the caller; the audit log is adm
 | `GET /api/dashboard` | The dashboard stat tiles. |
 | `GET /api/dashboard/common` | Top-10 `{value,count}` for one field (`origins\|ips\|cookies\|browsers\|payloads`). |
 | `GET /api/dashboard/version` | Current vs latest ezXSS version. |
-| `GET/POST /api/dashboard/prefs` | GET or save the caller's dashboard preferences. |
 | `GET /api/logs` | Paginated audit log (newest first). Admin. |
 
 ### System and lifecycle
@@ -210,7 +211,8 @@ Status/install/update stay reachable before the instance is installed so the fir
 | Method and path | What it does |
 | --- | --- |
 | `GET /api/ping` | Liveness probe. Returns `"pong"`. No auth. |
-| `GET /api/status` | Coarse instance state `{ state, version }`. No auth. |
+| `GET /api/status` | Instance state `{ state, version, theme, signup, signup_code_required }`. No auth. |
+| `POST /api/register` | Create a non-admin account (when signup is enabled). Rate-limited. No auth. |
 | `GET /api/install` | `{ installed: bool }` for the first-run UI. No auth. |
 | `POST /api/install` | One-time installer: run migrations, seed settings, create the first admin. Refuses once installed. |
 | `GET /api/update` | `{ current_version, code_version, legacy, pending[], needs_update }`. |

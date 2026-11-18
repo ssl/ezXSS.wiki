@@ -2,7 +2,7 @@
 
 **ezXSS 5.0** is a self-hosted platform for finding and documenting (blind) Cross-Site Scripting during authorized security work. You host it on your own domain, build a small JavaScript payload in the dashboard, and place it wherever an app might store or reflect untrusted input. When it runs in a browser it collects data about the page, sends it back as a **report**, and alerts you.
 
-![The ezXSS dashboard](images/home.png)
+![The ezXSS dashboard](images/dashboard.png)
 
 ## Blind XSS, briefly
 
@@ -14,7 +14,7 @@ Reflected and stored XSS fire in a browser you can watch. **Blind XSS** fires la
 - **Reports** - every fired payload stored with the page data in readable form, including the full DOM and an optional screenshot. See [Reports](Reports).
 - **Live sessions and console** - keep an XSS persistent while the tab is open, follow the affected user across pages, run a live JS console, and open a reverse proxy. See [Sessions and persistent mode](Sessions-and-persistent-mode).
 - **Alerts** - get notified the instant a payload fires over email, Telegram, Slack, Discord, or a custom callback. See [Alerts](Alerts).
-- **Users and permissions** - multiple accounts scoped by role, with optional per-user overrides and two-factor login. See [Users and permissions](Users-and-permissions).
+- **Users and permissions** - multiple accounts scoped by role, with optional per-user overrides, GitHub avatars, two-factor login, and a personal notepad. See [Users and permissions](Users-and-permissions).
 - **Extensions** - add or change payload functions without touching the core. See [Extensions](Extensions) and the community [ezXSS-extensions](https://github.com/ssl/ezXSS-extensions).
 - **CSP-bypass beacons** - when a CSP blocks the callback, beacons across resource channels recover partial data and reveal which directives the target allows. See [Payloads](Payloads).
 - **JSON API** - every dashboard action maps to an endpoint under `/api`, so ezXSS is easy to script. See [API](API).

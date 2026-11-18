@@ -19,7 +19,7 @@ A live session pings your server every 10 seconds. Each ping keeps it alive, shi
 
 Open **Sessions** from the main menu. The left pane is a filterable list of sessions; the right pane shows the detail, live console, and request history for the one you pick.
 
-![](images/sessions-list.png)
+![](images/sessions.png)
 
 Each row is one browser on one origin and shows its origin, detected browser, and how many page harvests it has collected. A session is marked **live** when it pinged in the last 45 seconds; otherwise it shows when it was last seen (`12m ago`).
 
@@ -35,7 +35,7 @@ Tick rows to select them, or use **Select more** to resolve a whole bucket on th
 
 Pick a session to open its console.
 
-![](images/console.png)
+![](images/sessions.png)
 
 The top half is the captured browser console output, refreshed every couple of seconds. The bottom half is an input box: type JavaScript, press Enter to queue it (toggle **Multiline** for a bigger editor, Ctrl/Cmd+Enter to send).
 

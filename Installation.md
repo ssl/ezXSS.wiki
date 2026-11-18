@@ -26,7 +26,7 @@ This runs with zero config: a MariaDB database and a PHP 8 + Apache container on
 For a real deployment, set your own values first by copying the template to `.env` in the repo root (next to `docker-compose.yml`):
 
 ```bash
-cp .env.docker.example .env
+cp .env.example .env
 ```
 
 ```ini
@@ -35,7 +35,7 @@ DB_NAME=ezxss
 DB_USER=ezxss
 DB_PASS=change-me-strong-password
 
-# Public hostname of the instance (used for CORS + optional certbot).
+# Public hostname of the instance (used for panel allow-list, CORS + optional certbot).
 DOMAIN=localhost
 TIMEZONE=UTC
 DEBUG=false
@@ -44,12 +44,17 @@ DEBUG=false
 HTTP_PORT=80
 HTTPS_PORT=443
 
+# Reverse proxy - set true when behind Cloudflare / nginx / a load balancer
+# so reports record the real client IP instead of the proxy's.
+TRUST_PROXY=false
+
 # Attempt a Let's Encrypt certificate on boot (needs a real, publicly
 # resolvable DOMAIN with ports 80/443 reachable).
 INSTALL_CERTIFICATE=false
 ```
 
 - Set `INSTALL_CERTIFICATE=true` with a real, publicly resolvable `DOMAIN` and open ports 80/443 to get a free Let's Encrypt cert on boot. Otherwise the self-signed one is used.
+- Set `TRUST_PROXY=true` when running behind a reverse proxy (Cloudflare, nginx) so report IP addresses reflect the real client. See [Configuration](Configuration).
 - Mail alerts are configured in the panel under [Alerts](Alerts), not in the image.
 - Screenshots and issued certs persist across rebuilds via named volumes.
 
@@ -93,7 +98,7 @@ cp .env.example .env
 Enter a username and password for the first administrator and submit:
 
 - **Username:** letters and digits only, 2 to 25 characters.
-- **Password:** at least 8 characters, with an uppercase letter, a number, and a special character.
+- **Password:** at least 12 characters.
 
 ezXSS applies its schema, seeds defaults, creates your admin, and drops you at the login page.
 
@@ -152,18 +157,38 @@ The `.env` file and first-run step are the same as Apache above.
 At minimum, set your database connection and public domain. Every key has a default, so you only set what you change:
 
 ```ini
+# Application
+VERSION=5.0
 DEBUG=false
 DOMAIN=localhost
 TIMEZONE=UTC
 
+# Database (MySQL / MariaDB)
 DB_HOST=localhost
 DB_PORT=3306
 DB_NAME=ezxss
 DB_USER=root
 DB_PASS=
+DB_CHARSET=utf8mb4
+
+# Access control
+IP_LOCK=false
+ALLOWED_IPS=
+
+# Authentication
+SESSION_TTL=604800         # panel token lifetime in seconds (7 days)
+PANEL_DOMAINS=             # extra hosts allowed to serve /manage
+
+# Reverse proxy
+TRUST_PROXY=false          # trust CF-Connecting-IP / X-Forwarded-For
+
+# Docker only
+HTTP_PORT=80
+HTTPS_PORT=443
+INSTALL_CERTIFICATE=false
 ```
 
-The real `.env` is gitignored, so secrets stay out of version control. [Configuration](Configuration) documents every key (access control, session lifetime, CORS, panel allow-list) and every in-app setting.
+The real `.env` is gitignored, so secrets stay out of version control. [Configuration](Configuration) documents every key (access control, session lifetime, panel allow-list, reverse proxy) and every in-app setting.
 
 ---
 

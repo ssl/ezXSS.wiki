@@ -4,7 +4,7 @@ Alerts tell you the moment a payload fires and a new [report](Reports) lands, so
 
 Only point payloads at applications you own or have explicit written permission to test.
 
-![The Settings - Alerts screen](images/alerts.png)
+![The Settings - Alerts screen](images/settings-alerts.png)
 
 ## How it works
 
