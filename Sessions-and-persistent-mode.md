@@ -35,7 +35,7 @@ Tick rows to select them, or use **Select more** to resolve a whole bucket on th
 
 Pick a session to open its console.
 
-![](images/sessions.png)
+![The live console with a session selected](images/sessions-console.png)
 
 The top half is the captured browser console output, refreshed every couple of seconds. The bottom half is an input box: type JavaScript, press Enter to queue it (toggle **Multiline** for a bigger editor, Ctrl/Cmd+Enter to send).
 
