@@ -10,5 +10,5 @@
 - [Extensions](Extensions)
 - [Users and permissions](Users-and-permissions)
 - [API](API)
-- [Upgrading from 4.x](Upgrading-from-4.x)
+- [Upgrading](Upgrading)
 - [FAQ and troubleshooting](FAQ-and-troubleshooting)

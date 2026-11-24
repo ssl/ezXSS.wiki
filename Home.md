@@ -22,7 +22,7 @@ Reflected and stored XSS fire in a browser you can watch. **Blind XSS** fires la
 ## New here?
 
 - First install? Start with [Installation](Installation). You need PHP 7.1+ with PDO MySQL, a MySQL/MariaDB database, a domain, and an SSL certificate for `https` targets. No Composer, no build step.
-- Coming from 4.x? See [Upgrading from 4.x](Upgrading-from-4.x).
+- Coming from an older version? See [Upgrading](Upgrading).
 - Want to try it first? Create a free account at [ezxss.com](https://ezxss.com) with no server of your own.
 
 ## Ethical use

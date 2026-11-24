@@ -2,7 +2,7 @@
 
 Install ezXSS 5.0 from scratch, with Docker or by hand on Apache or NGINX. It's plain PHP - no Composer, no libraries, no build step - so you upload the files and go.
 
-Moving an existing 4.x install to 5.0? Read [Upgrading from 4.x](Upgrading-from-4.x) instead.
+Moving an existing install to 5.0? Read [Upgrading](Upgrading) instead.
 
 ## What you need
 
