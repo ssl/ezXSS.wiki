@@ -8,6 +8,7 @@
 - [Alerts](Alerts)
 - [Configuration](Configuration)
 - [Extensions](Extensions)
+- [Server extensions](Server-extensions)
 - [Users and permissions](Users-and-permissions)
 - [API](API)
 - [Upgrading](Upgrading)

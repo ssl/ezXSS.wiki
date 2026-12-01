@@ -33,7 +33,8 @@ ALLOWED_IPS=           # comma-separated IPs, matched exactly or by prefix
 
 # Authentication
 SESSION_TTL=604800     # panel token lifetime in seconds (default 7 days)
-PANEL_DOMAINS=         # extra hosts (no scheme) allowed to serve /manage
+PANEL_DOMAINS=         # extra hosts (no scheme) allowed to serve the panel
+PANEL_PATH=manage      # URL segment the admin panel is served under (default manage)
 
 # Reverse proxy
 TRUST_PROXY=false      # trust CF-Connecting-IP / X-Forwarded-For for client IP
@@ -46,7 +47,7 @@ INSTALL_CERTIFICATE=false  # attempt Let's Encrypt cert on boot (Docker only)
 
 ### Panel domain allow-list
 
-The `/manage` panel is served only on `DOMAIN` plus the comma-separated `PANEL_DOMAINS`; any other host gets a generic "Panel unavailable" page. The same list drives which origins the admin API answers for CORS.
+The admin panel is served under `PANEL_PATH` (default `manage`, so `/manage` - every `/manage` path in this wiki means that segment) on `DOMAIN` plus the comma-separated `PANEL_DOMAINS`; any other host gets a generic "Panel unavailable" page. The same list drives which origins the admin API answers for CORS.
 
 - `localhost`, `127.0.0.1`, and `::1` always work, so local development is never locked out.
 - If no real host is configured, the gate is off and the panel serves anywhere. Set a real `DOMAIN` to turn it on.
@@ -75,7 +76,7 @@ Holds the Instance and Storage cards. Managing settings needs the `settings.mana
 
 ![](images/settings-system.png)
 
-**Theme** - the instance-wide default panel theme (**Classic**, **Light**, **Carbon** default, **Ocean**). It doesn't override a theme a user picked for their own account.
+**Theme** - the instance-wide default panel theme (**Classic**, **Light**, **Carbon**, **Ocean**); the default is **Classic**. It doesn't override a theme a user picked for their own account.
 
 **Timezone** - the zone used to render report timestamps in the panel. Usually set to the same zone as the `.env` `TIMEZONE`.
 

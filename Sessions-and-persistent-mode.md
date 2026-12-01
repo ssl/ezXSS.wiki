@@ -13,7 +13,7 @@ A payload serves the persistent module only when **both** switches are on:
 
 If the global switch is off, no payload goes persistent, whatever its own flag says. You also need the persistent capability on the payload (see [Users and permissions](Users-and-permissions)).
 
-A live session pings your server every 10 seconds. Each ping keeps it alive, ships up the latest console output, and picks up the next command you queued. When the user closes the tab or leaves the origin, the pings stop and the session goes quiet - its collected data stays.
+A live session heartbeats your server every 5 seconds to stay alive, and sends a full ping - the latest console output plus the next queued command - every 30 seconds. When you queue a command, the next heartbeat triggers an immediate ping, so pickup is usually within a few seconds. When the user closes the tab or leaves the origin, the heartbeats stop and the session goes quiet - its collected data stays.
 
 ## The Sessions screen
 
@@ -39,7 +39,7 @@ Pick a session to open its console.
 
 The top half is the captured browser console output, refreshed every couple of seconds. The bottom half is an input box: type JavaScript, press Enter to queue it (toggle **Multiline** for a bigger editor, Ctrl/Cmd+Enter to send).
 
-A queued command does not run instantly - it is delivered on the session's **next ping**, so allow up to about 10 seconds. Anything it `console.log`s shows up in the output above.
+A queued command does not run instantly - it is delivered on the session's **next ping**; a heartbeat triggers one right away, so allow a few seconds. Anything it `console.log`s shows up in the output above.
 
 ```js
 alert(document.domain)
@@ -114,5 +114,5 @@ Sessions are grouped under the payload they fired from. If that payload no longe
 
 - **A session never appears.** Check both persistent switches are on and that the payload actually fired (look in [Reports](Reports) first). With the global switch off, the persistent module is never built into the payload.
 - **A session shows but is not live.** "Live" means a ping within 45 seconds. If the user closed or left the tab, pings stop and it goes stale; the data remains.
-- **A queued command never runs.** Commands run on the next ping, so allow about 10 seconds, and nothing runs while the session is not live. Each command runs exactly once.
+- **A queued command never runs.** Commands run on the next ping (a heartbeat triggers one immediately), so allow a few seconds, and nothing runs while the session is not live. Each command runs exactly once.
 - **The proxy page shows no connected client.** The tab is closed or not connected to the relay. Re-queue the connect command when the session is live, or turn on **Auto reconnect**.

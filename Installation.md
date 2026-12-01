@@ -21,7 +21,7 @@ The repo ships a Compose stack with its own database. From the repo root:
 docker compose up --build
 ```
 
-This runs with zero config: a MariaDB database and a PHP 8 + Apache container on ports **80** and **443**, with a self-signed cert so HTTPS works out of the box. Nothing is installed until you open the site and complete the first-run screen.
+This runs with zero config: a MySQL database and a PHP 8 + Apache container on ports **80** and **443**, with a self-signed cert so HTTPS works out of the box. Nothing is installed until you open the site and complete the first-run screen.
 
 For a real deployment, set your own values first by copying the template to `.env` in the repo root (next to `docker-compose.yml`):
 
@@ -97,7 +97,7 @@ cp .env.example .env
 
 Enter a username and password for the first administrator and submit:
 
-- **Username:** letters and digits only, 2 to 25 characters.
+- **Username:** letters and digits only, 2 to 60 characters.
 - **Password:** at least 12 characters.
 
 ezXSS applies its schema, seeds defaults, creates your admin, and drops you at the login page.
@@ -177,7 +177,8 @@ ALLOWED_IPS=
 
 # Authentication
 SESSION_TTL=604800         # panel token lifetime in seconds (7 days)
-PANEL_DOMAINS=             # extra hosts allowed to serve /manage
+PANEL_DOMAINS=             # extra hosts allowed to serve the panel
+PANEL_PATH=manage          # URL segment the panel is served under (default manage)
 
 # Reverse proxy
 TRUST_PROXY=false          # trust CF-Connecting-IP / X-Forwarded-For

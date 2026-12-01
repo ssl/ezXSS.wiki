@@ -2,6 +2,8 @@
 
 Extensions are small JavaScript modules that ezXSS merges into the payload it serves. Use them to collect extra data or run your own logic on the tested page without touching the core payload - reusable plugins that sit on top of the standard payload.
 
+> This page is about **client-side payload extensions** managed in the panel. For **server-side PHP extensions** that hook into the panel, callback and alert flow, see [Server extensions](Server-extensions).
+
 ## How they work
 
 When a blind-XSS injection fires, your payload runs on the vulnerable page, collects data, and sends a [report](Reports) back. An extension's code is concatenated into that payload, so it can read and add to the data before it's sent. A few stable helpers are available to you:
