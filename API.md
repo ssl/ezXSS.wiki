@@ -105,7 +105,7 @@ Access = ownership or a share grant; admins see all. Create needs `payload.creat
 
 | Method and path | What it does |
 | --- | --- |
-| `GET /api/payloads` | List payloads you own or can access. |
+| `GET /api/payloads` | List payloads you own or can access. `q` filters by identifier (substring match). `page` and `per_page` paginate; users with `payload.viewall` can add `user` to narrow to one owner. |
 | `POST /api/payloads` | Create a payload (`{ payload \| identifier }`). |
 | `GET /api/payloads/get/{id}` | Full assembled config for one payload. |
 | `POST /api/payloads/update/{id}` | Update config `{ collect?, customjs?, customjs2?, extensions?, persistent?, spider?, beacon? }`. Globally disabled behaviours are rejected (`422`). |
@@ -202,7 +202,7 @@ The dashboard needs `report.view` and scopes to the caller; the audit log is adm
 | `GET /api/dashboard` | The dashboard stat tiles. |
 | `GET /api/dashboard/common` | Top-10 `{value,count}` for one field (`origins\|ips\|cookies\|browsers\|payloads`). |
 | `GET /api/dashboard/version` | Current vs latest ezXSS version. |
-| `GET /api/logs` | Paginated audit log (newest first). Admin. |
+| `GET /api/logs` | Paginated audit log (newest first). Admin. Each entry carries `user_id` and `username` (`null` when the user no longer exists). |
 
 ### System and lifecycle
 

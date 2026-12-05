@@ -39,6 +39,12 @@ Register listeners with `Hook::listen($event, $callback, $priority)`. Core dispa
 | `alert.report` | fire | alert dispatch | observe a report before alerts go out |
 | `alert.mail` | until | mail alert transport | route mail through an external service (return true to skip the default) |
 | `migrate` | fire | migrator run (`$db` arg) | create your own tables |
+| `alerts.save` | fire | alert settings saved (`$userId`, `$body`) | react to alert configuration changes |
+| `auth.username_rule` | filter | signup form and install | change the username label, pattern and hint |
+| `error.message` | filter | any error response (`$message`, `$status`) | rewrite the message shown to clients |
+| `payload.validate` | fire | payload identifier check (`$identifier`, `$user`) | add your own rules (throw to reject) |
+| `payload.config` | filter | payload config served to the payload (`$config`, `$row`) | adjust the served config per payload |
+| `payload.collect` | filter | collect toggles on payload update (`$requested`, `$user`) | limit what a user may collect |
 
 ## Roles and capabilities
 

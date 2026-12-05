@@ -154,7 +154,7 @@ The `.env` file and first-run step are the same as Apache above.
 
 ## `.env` reference
 
-At minimum, set your database connection and public domain. Every key has a default, so you only set what you change:
+At minimum, set your database connection and public domain. Every key has a default, so you only set what you change. The defaults below are the code defaults; with Docker, `DB_NAME`, `DB_USER` and `DB_PASS` default to `ezxss` (set in `docker-compose.yml`) instead of `root`.
 
 ```ini
 # Application
